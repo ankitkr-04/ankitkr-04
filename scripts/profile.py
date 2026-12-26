@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Refresh the live parts of the profile: assets/activity.svg and the commit list in README.md.
+"""Redraw the live tiles of the profile: the city of commits and the latest-commits list.
 
 Standard library only. On any error it exits before writing, so the last good version stays up.
 Offline test: python3 scripts/profile.py --data sample.json
 """
 import datetime as dt
-import html
 import json
 import math
 import os
@@ -14,13 +13,11 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+import theme as T
+
 LOGIN = os.environ.get("GH_LOGIN", "ankitkr-04")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 MAX_COMMITS, MAX_PER_REPO = 6, 2
-# Markup, config and build files say little about what someone writes.
-SKIP_LANGUAGES = {"HTML", "CSS", "SCSS", "Shell", "Batchfile", "Dockerfile", "Makefile", "CMake",
-                  "PLpgSQL", "Jupyter Notebook", "Procfile"}
 
 QUERY = """
 query($login: String!, $since: GitTimestamp!) {
@@ -37,8 +34,6 @@ query($login: String!, $since: GitTimestamp!) {
       nodes {
         name
         url
-        pushedAt
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name color } } }
         defaultBranchRef {
           target {
             ... on Commit {
@@ -53,12 +48,6 @@ query($login: String!, $since: GitTimestamp!) {
   }
 }
 """
-
-BG, PANEL, EMPTY = "#0b1220", "#111b2e", "#17233a"
-TEXT, MUTED, ICE, EMBER = "#e8eef7", "#93a4bd", "#7dd3fc", "#fb923c"
-HEAT = ["#17233a", "#1f5f86", "#38a8db", "#f5a65b", "#f4623a"]
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
 
 def fetch():
@@ -87,98 +76,106 @@ def longest_streak(counts):
     return best
 
 
-def languages(repos):
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=365)).strftime("%Y-%m-%d")
-    totals, colors = {}, {}
-    for repo in repos:
-        if repo["pushedAt"][:10] < cutoff or repo["name"].lower() == LOGIN.lower():
-            continue
-        for edge in (repo.get("languages") or {}).get("edges", []):
-            name = edge["node"]["name"]
-            if name not in SKIP_LANGUAGES:
-                totals[name] = totals.get(name, 0) + edge["size"]
-                colors[name] = edge["node"]["color"] or MUTED
-    top = sorted(totals.items(), key=lambda item: -item[1])[:5]
-    total = sum(size for _, size in top) or 1
-    return [(name, size / total, colors[name]) for name, size in top]
-
-
-def activity_svg(user):
-    collection = user["contributionsCollection"]
-    calendar = collection["contributionCalendar"]
-    weeks = [week["contributionDays"] for week in calendar["weeks"]]
+def city(user, width, phone):
+    """The hero: every day with a commit is a building, taller and brighter the more was done that day."""
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+    weeks = [week["contributionDays"] for week in calendar["weeks"]][-53:]
     counts = [day["contributionCount"] for week in weeks for day in week]
-    active = sum(1 for count in counts if count)
     busy = sorted(count for count in counts if count) or [1]
     cuts = [busy[min(len(busy) - 1, int(len(busy) * q))] for q in (.25, .5, .8)]
     peak = busy[-1]
 
-    a, b, left, top = 12.6, 5.7, 44, 96  # isometric half-width, half-height, origin
+    if phone:
+        height, a, b, left, top, tall = 600, 6.15, 3.1, 28, 236, 74
+    else:
+        height, a, b, left, top, tall = 664, 12.6, 5.7, 46, 252, 118
+    slope = b / a
+    ridge = lambda x: top - b + (x - (left + 6 * a)) * slope      # far edge of the street, extended both ways
+
     tiles, towers, months, month = [], [], "", ""
     for w, week in enumerate(weeks):
-        bars = []
         first = dt.date.fromisoformat(week[0]["date"])
         if f"{first:%b}" != month and w < 51:
             month = f"{first:%b}"
-            if w:
-                months += f'<text x="{left + w * a - 20:.1f}" y="{top + (w + 6) * b + 15:.1f}" class="m">{month}</text>'
+            if w and not (phone and first.month % 2):
+                months += T.text(left + w * a - a * 1.4, top + (w + 6) * b + (15 if phone else 19), month, 11 if phone else 12,
+                                 T.SOFT, 500, "middle")
         for day in week:
-            date = dt.date.fromisoformat(day["date"])
-            d = (date.weekday() + 1) % 7
-            count = day["contributionCount"]
-            x, y = left + (w - d + 6) * a, top + (w + d) * b
-            level = 0 if not count else 1 + sum(count > cut for cut in cuts)
-            h = 0 if not count else 7 + 78 * math.sqrt(count / peak)
-            base, half, deep = HEAT[level], a * .92, b * .92
+            d = (dt.date.fromisoformat(day["date"]).weekday() + 1) % 7
+            count, x, y = day["contributionCount"], left + (w - d + 6) * a, top + (w + d) * b
+            half, deep = a * .9, b * .9
+            level = sum(count > cut for cut in cuts)
+            h = 0 if not count else (.1 + .9 * math.sqrt(count / peak)) * tall
             roof = f"M{x:.1f} {y - deep - h:.1f}l{half:.1f} {deep:.1f}l{-half:.1f} {deep:.1f}l{-half:.1f} {-deep:.1f}z"
             if not count:
                 tiles.append(roof)
                 continue
-            bars.append(
-                f'<path fill="{shade(base, .62)}" d="M{x - half:.1f} {y - h:.1f}v{h:.1f}l{half:.1f} {deep:.1f}v{-h:.1f}z"/>'
-                f'<path fill="{shade(base, .8)}" d="M{x + half:.1f} {y - h:.1f}v{h:.1f}l{-half:.1f} {deep:.1f}v{-h:.1f}z"/>'
-                f'<path fill="{base}" d="{roof}"/>')
-        if bars:
-            towers.append(f'<g class="w" style="animation-delay:{w * 22}ms">{"".join(bars)}</g>')
+            base = T.HEAT[level]
+            wall = (f'<path fill="{shade(base, .56)}" d="M{x - half:.1f} {y - h:.1f}v{h:.1f}l{half:.1f} {deep:.1f}v{-h:.1f}z"/>'
+                    f'<path fill="{shade(base, .8)}" d="M{x + half:.1f} {y - h:.1f}v{h:.1f}l{-half:.1f} {deep:.1f}v{-h:.1f}z"/>'
+                    f'<path fill="{base}" d="{roof}"/>')
+            pane, lights = half * .24, ""
+            for row in range(int((h - 6) / (7 if phone else 10))):
+                drop = (6 if phone else 9) + row * (7 if phone else 10)
+                for side in (-1, 1):
+                    for col in (.24, .62):
+                        if (w * 7 + d * 3 + row * 5 + side + int(col * 10)) % 3 == 0:
+                            continue
+                        px = x + side * half * (1 - col) - (pane if side > 0 else 0)
+                        py = y - h + drop + deep * col + (deep * .24 if side > 0 else 0)
+                        lights += f"M{px:.1f} {py:.1f}l{pane:.1f} {-side * pane * slope:.1f}v{pane * 1.7:.1f}l{-pane:.1f} {side * pane * slope:.1f}z"
+            if lights:
+                wall += f'<path class="l{(w + d) % 4}" fill="{T.SUN}" d="{lights}"/>'
+            towers.append(wall)
 
-    stats = [(f"{calendar['totalContributions']:,}", "contributions"),
-             (f"{collection['totalCommitContributions']:,}", "commits"),
-             (str(active), "active days"), (str(longest_streak(counts)), "day longest streak")]
-    stat_svg = "".join(
-        f'<text x="{496 + (i % 2) * 160}" y="{70 + (i // 2) * 62}" class="n" fill="{EMBER if i == 0 else TEXT}">{value}</text>'
-        f'<text x="{496 + (i % 2) * 160}" y="{90 + (i // 2) * 62}" class="l">{label}</text>'
-        for i, (value, label) in enumerate(stats))
+    stops = "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in zip((0, .34, .72, 1), T.SKY))
+    radius = 16
+    body = (f'<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1">{stops}</linearGradient>'
+            f'<clipPath id="c"><path d="M0 {height + 4}V{radius}a{radius} {radius} 0 0 1 {radius}-{radius}H{width - radius}'
+            f'a{radius} {radius} 0 0 1 {radius} {radius}V{height + 4}z"/></clipPath></defs><g clip-path="url(#c)">'
+            f'{T.rect(0, 0, width, height, "url(#s)")}')
+    sx, sy, sr = (318, 236, 62) if phone else (648, 250, 104)
+    body += (f'<circle cx="{sx}" cy="{sy}" r="{sr * 1.55:g}" fill="{T.SUN}" opacity=".16"/>'
+             f'<circle cx="{sx}" cy="{sy}" r="{sr * 1.25:g}" fill="{T.SUN}" opacity=".22"/><circle cx="{sx}" cy="{sy}" r="{sr}" fill="{T.SUN}"/>')
+    k = .5 if phone else 1
+    clouds = [(.62, 150, 190), (.76, 172, 120), (.5, 318, 150)] if not phone else [(.6, 190, 170), (.7, 262, 120)]
+    body += "".join(f'<rect class="c{i % 2}" x="{width * cx:g}" y="{cy}" width="{cw * k:g}" height="{9 * k + 2:g}" rx="6" fill="{T.CREAM}" opacity=".55"/>'
+                    for i, (cx, cy, cw) in enumerate(clouds))
+    # far hills, then the hillside the city stands on
+    body += (f'<path fill="#a23563" opacity=".7" d="M0 {ridge(0) - 34:.1f}Q{width * .22:g} {ridge(width * .22) - 74:.1f} {width * .45:g} '
+             f'{ridge(width * .45) - 18:.1f}T{width} {ridge(width) - 40:.1f}V{height}H0z"/>'
+             f'<path fill="{T.GROUND[0]}" d="M0 {ridge(0):.1f}L{width} {ridge(width):.1f}V{height + 4}H0z"/>')
+    x0, y0, span = left - a, top + 6 * b, len(weeks)
+    body += (f'<path fill="{T.GRID}" d="M{x0:.1f} {y0:.1f}l{7 * a:.1f} {-7 * b:.1f}l{span * a:.1f} {span * b:.1f}l{-7 * a:.1f} {7 * b:.1f}z"/>'
+             f'<path fill="{T.SURFACE}" d="{"".join(tiles)}"/>{"".join(towers)}{months}')
 
-    langs, x, bar, legend = languages(user["repositories"]["nodes"]), 36.0, "", ""
-    for i, (name, share, color) in enumerate(langs):
-        width = 330 * share
-        bar += f'<rect x="{x:.1f}" y="398" width="{max(width - 2, 1):.1f}" height="8" rx="2" fill="{color}"/>'
-        x += width
-        lx, ly = 36 + (i % 3) * 114, 428 + (i // 3) * 21
-        legend += (f'<circle cx="{lx + 4}" cy="{ly - 4}" r="4" fill="{color}"/>'
-                   f'<text x="{lx + 13}" y="{ly}" class="k">{html.escape(name)} {share:.0%}</text>')
+    pad = 24 if phone else 40
+    body += T.text(pad, 78 if phone else 112, "Ankit Kumar", 54 if phone else 88, T.INK, 700, extra=' letter-spacing="-.035em"')
+    if phone:
+        body += T.text(pad, 110, "Full-stack engineer, mostly backend", 18, T.INK, 600)
+    else:
+        body += T.text(pad + 3, 152, "Full-stack engineer, mostly backend", 25, T.INK, 600)
 
-    label = (f"{calendar['totalContributions']} contributions, {collection['totalCommitContributions']} commits "
-             f"and {active} active days in the last 12 months")
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 476" role="img" aria-label="{label}">
-<style>
-.n{{font:700 30px {MONO}}}.l{{font:14px {SANS};fill:{MUTED}}}.m{{font:11px {SANS};fill:#6f819c;text-anchor:middle}}.k{{font:12.5px {SANS};fill:{MUTED}}}.h{{font:600 16px {SANS};fill:{TEXT}}}
-.w{{animation:rise .5s ease-out backwards}}@keyframes rise{{from{{transform:translateY(-10px)}}}}
-@media (prefers-reduced-motion:reduce){{.w{{animation:none}}}}
-</style>
-<rect width="840" height="476" rx="14" fill="{BG}"/>
-<text x="36" y="46" class="h">Last 12 months</text>
-<path fill="{EMPTY}" d="{"".join(tiles)}"/>
-{"".join(towers)}
-{months}
-{stat_svg}
-<text x="36" y="384" class="k">Languages in repos I pushed to this year</text>
-{bar}{legend}
-</svg>
-'''
+    collection = user["contributionsCollection"]
+    stats = [(f"{calendar['totalContributions']:,}", "contributions in 12 months"), (f"{collection['totalCommitContributions']:,}", "commits"),
+             (str(sum(1 for c in counts if c)), "active days"), (str(longest_streak(counts)), "days, longest streak")]
+    for i, (value, label) in enumerate(stats):
+        if phone:
+            x, y = pad + (i % 2) * 150, 476 + (i // 2) * 66
+        else:
+            x, y = pad + (0 if i % 2 == 0 else 214), 528 + (i // 2) * 74
+        body += T.text(x, y, value, 34 if phone else 44, T.AMBER if i == 0 else T.CREAM, 700, extra=' letter-spacing="-.02em"')
+        body += T.text(x, y + (19 if phone else 22), label.replace(" in 12 months", "") if phone else label, 13 if phone else 14.5, T.SOFT, 500)
+    return height, body + "</g>"
 
 
-def commit_lines(user):
+CITY_CSS = (".l0,.l1,.l2,.l3{opacity:.85}.l1{animation:t 7s ease-in-out infinite}.l2{animation:t 9s ease-in-out 2s infinite}"
+            ".l3{animation:t 11s ease-in-out 4s infinite}@keyframes t{50%{opacity:.3}}"
+            ".c0{animation:m 40s ease-in-out infinite alternate}.c1{animation:m 55s ease-in-out infinite alternate-reverse}"
+            "@keyframes m{from{transform:translateX(-24px)}to{transform:translateX(24px)}}")
+
+
+def recent(user):
     found = []
     for repo in user["repositories"]["nodes"]:
         target = (repo.get("defaultBranchRef") or {}).get("target") or {}
@@ -187,18 +184,39 @@ def commit_lines(user):
         mine = [c for c in target.get("history", {}).get("nodes", [])
                 if c["parents"]["totalCount"] < 2
                 and ((c["author"] or {}).get("user") or {}).get("login", "").lower() == LOGIN.lower()]
-        found += [(c["committedDate"], repo, c) for c in mine[:MAX_PER_REPO]]
+        found += [(c["committedDate"], repo["name"], c) for c in mine[:MAX_PER_REPO]]
     found.sort(key=lambda item: item[0], reverse=True)
-    lines = []
-    for when, repo, commit in found[:MAX_COMMITS]:
-        date = dt.datetime.fromisoformat(when.replace("Z", "+00:00")).astimezone(IST)
-        title = commit["messageHeadline"]
-        title = title if len(title) <= 76 else title[:75].rstrip() + "…"
-        title = re.sub(r"([\\`*_\[\]<>|~#])", r"\\\1", title).replace("@", "@\u200b")
-        lines.append(f"| {date.day}&nbsp;{date:%b} | [{repo['name']}]({repo['url']}) | [{title}]({commit['url']}) |")
-    if not lines:
-        sys.exit("No commits returned; keeping the current list")
-    return "| Date | Repository | Commit |\n|:--|:--|:--|\n" + "\n".join(lines)
+    if len(found) < MAX_COMMITS:
+        sys.exit("Fewer commits than expected; keeping the current list")
+    return found[:MAX_COMMITS]
+
+
+def commit_row(when, repo, title, position):
+    date = dt.datetime.fromisoformat(when.replace("Z", "+00:00")).astimezone(IST)
+    kind, _, rest = title.partition(": ")
+    title = rest if rest and re.fullmatch(r"[a-z]+(\([\w./ -]+\))?!?", kind) else title
+    title = title[:1].upper() + title[1:]
+    stamp = f"{date.day} {date:%b}"
+
+    def paint(width, phone):
+        height, pad = (74, 24) if phone else (58, 40)
+        first, last = position == 0, position == MAX_COMMITS - 1
+        mid, x = height / 2, pad + 5
+        body = T.rect(0, 0, width, height, T.GROUND[1])
+        body += (f'<path d="M{x} {mid if first else 0:g}V{mid if last else height:g}" stroke="{T.HEAT[0]}" stroke-width="2"/>'
+                 f'<circle cx="{x}" cy="{mid:g}" r="5.5" fill="{T.AMBER if first else T.GROUND[1]}" stroke="{T.AMBER if first else T.HEAT[1]}" stroke-width="2.5"/>')
+        if first:
+            body += f'<circle class="p" cx="{x}" cy="{mid:g}" r="5.5" fill="none" stroke="{T.AMBER}" stroke-width="2"/>'
+        start, end = pad + 28, width - pad
+        if phone:
+            body += T.text(start, 31, T.fit(title, 15.5, 500, end - start), 15.5, T.CREAM, 500)
+            body += T.text(start, 53, repo, 13.5, T.AMBER, 600) + T.text(end, 53, stamp, 13.5, T.SOFT, 400, "end")
+        else:
+            body += T.text(start, mid + 6, T.fit(repo, 17, 600, 158), 17, T.AMBER, 600)
+            body += T.text(start + 172, mid + 6, T.fit(title, 17, 500, end - start - 172 - 74), 17, T.CREAM, 500)
+            body += T.text(end, mid + 6, stamp, 15, T.SOFT, 400, "end")
+        return height, body
+    return paint, f"{stamp}, {repo}: {title}"
 
 
 def main():
@@ -206,14 +224,24 @@ def main():
         user = json.loads(Path(sys.argv[sys.argv.index("--data") + 1]).read_text())
     else:
         user = fetch()
-    svg, commits = activity_svg(user), commit_lines(user)
-    readme = ROOT / "README.md"
-    text, replaced = re.subn(r"(<!-- commits:start -->\n).*?(<!-- commits:end -->)",
-                             lambda m: m[1] + commits + "\n" + m[2], readme.read_text(encoding="utf-8"), flags=re.S)
-    if replaced != 1:
-        sys.exit("Commit markers not found in README.md")
-    (ROOT / "assets" / "activity.svg").write_text(svg, encoding="utf-8")
-    readme.write_text(text, encoding="utf-8")
+    commits = recent(user)
+    readme = T.ROOT / "README.md"
+    collection = user["contributionsCollection"]
+    hero = ("Ankit Kumar, full-stack engineer, mostly backend. A city at sunset where every building is a day with commits: "
+            f"{collection['contributionCalendar']['totalContributions']:,} contributions and "
+            f"{collection['totalCommitContributions']:,} commits in the last 12 months.")
+    rows = [(commit_row(when, repo, c["messageHeadline"], i), c["url"]) for i, (when, repo, c) in enumerate(commits)]
+    page = readme.read_text(encoding="utf-8")
+    for mark, new in (("hero", T.tile("hero", hero)),
+                      ("commits", "\n".join(T.tile(f"commit-{i + 1}", label, url=url) for i, ((_, label), url) in enumerate(rows)))):
+        page, found = re.subn(rf"(<!-- {mark}:start -->\n).*?(<!-- {mark}:end -->)", lambda m: m[1] + new + "\n" + m[2], page, flags=re.S)
+        if found != 1:
+            sys.exit(f"Markers for {mark} not found in README.md")
+    T.draw("hero", hero, lambda w, phone: city(user, w, phone), css=CITY_CSS, live=True)
+    for i, ((paint, label), _) in enumerate(rows):
+        T.draw(f"commit-{i + 1}", label, paint, live=True,
+               css=".p{transform-box:fill-box;transform-origin:center;animation:q 2.4s ease-out infinite}@keyframes q{to{transform:scale(2.6);opacity:0}}")
+    readme.write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":

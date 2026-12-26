@@ -20,14 +20,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - name: Update graph and latest commits
+      - name: Redraw the city and the latest commits
         run: python3 scripts/profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_LOGIN: ${{ github.repository_owner }}
       - name: Save only if something changed
         run: |
-          git add README.md assets/activity.svg
+          git add README.md assets
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

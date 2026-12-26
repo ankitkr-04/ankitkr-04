@@ -1,56 +1,29 @@
-<p align="center">
-  <img src="assets/header.svg" width="100%" alt="Ankit Kumar, full-stack engineer, mostly backend. Always learning the next thing.">
-</p>
-
-<p align="center">
-  <a href="https://ankitkr.dev"><img src="assets/link-portfolio.svg" height="36" alt="Portfolio"></a>
-  <a href="https://linkedin.com/in/ankitkr04"><img src="assets/link-linkedin.svg" height="36" alt="LinkedIn"></a>
-  <a href="https://medium.com/@ak0182274"><img src="assets/link-medium.svg" height="36" alt="Medium"></a>
-  <a href="mailto:ak0182274@gmail.com"><img src="assets/link-email.svg" height="36" alt="Email"></a>
-</p>
-
-I'm a full-stack engineer who is happiest on the backend. Most of my work is Java, Spring Boot and PostgreSQL, with React and Next.js when a project needs a face. I like the problems that only show up under pressure: two people buying the same seat, a payment that arrives too late, an AI answer that has to be checked before anyone reads it.
-
-I learn by building the thing, measuring it, and writing down where I was wrong.
-
-## Activity
-
-<img src="assets/activity.svg" width="100%" alt="3D graph of my GitHub contributions over the last 12 months, with commits, active days and languages">
-
-### Latest commits
-
+<div>
+<!-- hero:start -->
+<picture><source media="(max-width: 767px)" srcset="assets/hero-phone.svg"><img src="assets/hero.svg" width="100%" align="top" alt="Ankit Kumar, full-stack engineer, mostly backend. A city at sunset where every building is a day with commits: 721 contributions and 721 commits in the last 12 months."></picture>
+<!-- hero:end -->
+<a href="https://ankitkr.dev"><picture><source media="(max-width: 767px)" srcset="assets/link-portfolio-phone.svg"><img src="assets/link-portfolio.svg" width="25%" align="top" alt="Portfolio"></picture></a><a href="https://linkedin.com/in/ankitkr04"><picture><source media="(max-width: 767px)" srcset="assets/link-linkedin-phone.svg"><img src="assets/link-linkedin.svg" width="25%" align="top" alt="LinkedIn"></picture></a><a href="https://medium.com/@ak0182274"><picture><source media="(max-width: 767px)" srcset="assets/link-medium-phone.svg"><img src="assets/link-medium.svg" width="25%" align="top" alt="Medium"></picture></a><a href="mailto:ak0182274@gmail.com"><picture><source media="(max-width: 767px)" srcset="assets/link-email-phone.svg"><img src="assets/link-email.svg" width="25%" align="top" alt="Email"></picture></a>
+<picture><source media="(max-width: 767px)" srcset="assets/intro-phone.svg"><img src="assets/intro.svg" width="100%" align="top" alt="I like problems that only show up under pressure. Two people buying the same seat. A payment that arrives too late. An AI answer that has to be checked before anyone reads it. Most days that means Java, Spring Boot and PostgreSQL, with React and Next.js on top. I learn by building the thing, measuring it, and writing down where I was wrong."></picture>
+<picture><source media="(max-width: 767px)" srcset="assets/head-commits-phone.svg"><img src="assets/head-commits.svg" width="100%" align="top" alt="Latest commits"></picture>
 <!-- commits:start -->
-| Date | Repository | Commit |
-|:--|:--|:--|
-| 26&nbsp;Dec | [strata-db](https://github.com/ankitkr-04/strata-db) | [docs: rewrite README with design, measurements and roadmap](https://github.com/ankitkr-04/strata-db/commit/dab389d66c7254db73d2a9f6fa4bf1aae40c490c) |
-| 26&nbsp;Dec | [ticket-ledger](https://github.com/ankitkr-04/ticket-ledger) | [docs: add README with failure cases, booking flow and API](https://github.com/ankitkr-04/ticket-ledger/commit/bd8befa11df949d5b06f79dcac1f9f9173714375) |
-| 26&nbsp;Dec | [axiom](https://github.com/ankitkr-04/axiom) | [docs: rewrite README with architecture, benchmarks and limits](https://github.com/ankitkr-04/axiom/commit/2a65e274cb0f59b55328da572e7dc469779c446b) |
-| 25&nbsp;Dec | [tomato](https://github.com/ankitkr-04/tomato) | [docs: record why the AI check gets no more patterns](https://github.com/ankitkr-04/tomato/commit/1bc3ea365e23e2e529e079733f2ea00bc69e3da9) |
-| 25&nbsp;Dec | [tomato](https://github.com/ankitkr-04/tomato) | [docs: add what research advised and where we disagreed](https://github.com/ankitkr-04/tomato/commit/aaea7cac2bf89886dfeb74cd122e66af8bf4ca31) |
-| 20&nbsp;Dec | [ticket-ledger](https://github.com/ankitkr-04/ticket-ledger) | [fix(reconciliation): open REQUIRES\_NEW programmatically so scheduled …](https://github.com/ankitkr-04/ticket-ledger/commit/b6e04e53cc2ed0f8fdef9d98c0d1ef177ce5f9ea) |
+<a href="https://github.com/ankitkr-04/tomato/commit/1bc3ea365e23e2e529e079733f2ea00bc69e3da9"><picture><source media="(max-width: 767px)" srcset="assets/commit-1-phone.svg"><img src="assets/commit-1.svg" width="100%" align="top" alt="25 Dec, tomato: Record why the AI check gets no more patterns"></picture></a>
+<a href="https://github.com/ankitkr-04/tomato/commit/aaea7cac2bf89886dfeb74cd122e66af8bf4ca31"><picture><source media="(max-width: 767px)" srcset="assets/commit-2-phone.svg"><img src="assets/commit-2.svg" width="100%" align="top" alt="25 Dec, tomato: Add what research advised and where we disagreed"></picture></a>
+<a href="https://github.com/ankitkr-04/ticket-ledger/commit/b6e04e53cc2ed0f8fdef9d98c0d1ef177ce5f9ea"><picture><source media="(max-width: 767px)" srcset="assets/commit-3-phone.svg"><img src="assets/commit-3.svg" width="100%" align="top" alt="20 Dec, ticket-ledger: Open REQUIRES_NEW programmatically so scheduled runs are transactional"></picture></a>
+<a href="https://github.com/ankitkr-04/ticket-ledger/commit/c7c0ced8b90ffa3cdaf2a8ad5111df59198fdd41"><picture><source media="(max-width: 767px)" srcset="assets/commit-4-phone.svg"><img src="assets/commit-4.svg" width="100%" align="top" alt="20 Dec, ticket-ledger: Remove HibernateConfig class as hibernate now ships with jackson3 by default"></picture></a>
+<a href="https://github.com/ankitkr-04/museobot/commit/f65953f94cfef76db9480d530904ab5d16e4ed30"><picture><source media="(max-width: 767px)" srcset="assets/commit-5-phone.svg"><img src="assets/commit-5.svg" width="100%" align="top" alt="15 Jul, museobot: Replace default Next.js README with project details"></picture></a>
+<a href="https://github.com/ankitkr-04/arogya_ai/commit/d1b8e2443b25dc3e1835161cd4972306fd15a496"><picture><source media="(max-width: 767px)" srcset="assets/commit-6-phone.svg"><img src="assets/commit-6.svg" width="100%" align="top" alt="15 Jul, arogya_ai: Create README with project details"></picture></a>
 <!-- commits:end -->
-
-## Projects
-
-<a href="https://github.com/ankitkr-04/tomato"><img src="assets/tomato.svg" width="100%" alt="Tomato Live: food delivery dispatch, live tracking and AI support answers. No double assignments in 300 orders over 2 minutes. Java 27, Spring Boot 4, PostgreSQL 19."></a>
-
-<a href="https://github.com/ankitkr-04/ticket-ledger"><img src="assets/ticketledger.svg" width="50%" alt="TicketLedger: cinema booking and payments. One seat is sold once, even when payment arrives late. Java 25, Spring Boot 4, Stripe."></a><a href="https://github.com/ankitkr-04/candidate-ranker-v2"><img src="assets/ranker.svg" width="50%" alt="candidate-ranker: ranks 100,000 candidates for one job in under 0.2 s on a CPU. Python, Polars, vLLM."></a>
-<a href="https://github.com/ankitkr-04/axiom"><img src="assets/axiom.svg" width="50%" alt="Axiom: a Redis-compatible server on one event loop. 81 thousand GET per second with 50 clients. Java 24, NIO."></a><a href="https://github.com/ankitkr-04/strata-db"><img src="assets/stratadb.svg" width="50%" alt="StrataDB: a storage engine in progress. 13.2 million writes per second in the lock-free MemTable on 4 threads. C++26."></a>
-
-<a href="https://ankitkr.dev"><img src="assets/portfolio.svg" width="100%" alt="ankitkr.dev: my site, built end to end, from interface and 3D scene to API and database. Next.js 16, React 19, TypeScript, Three.js, PostgreSQL."></a>
-
-Tomato Live is [running in public](https://tomato.ankitkr.dev). I set its design, contracts and tests, and a coding agent typed the code; [here is how that worked](https://github.com/ankitkr-04/tomato#how-ai-was-used).
-
-## Stack
-
-<img src="assets/stack.svg" width="100%" alt="Backend: Java, Spring Boot, REST, WebSocket, SSE, JWT. Frontend: TypeScript, React, Next.js, Tailwind CSS, Three.js. Data: PostgreSQL, SQL, Redis, Flyway, Polars. AI: Python, Gemini API, RAG, vLLM, output validation. Tooling: Docker, Linux, AWS, Azure, Testcontainers, k6.">
-
-## Writing
-
-I write about what I build, including the benchmark I got wrong:
-
-- [Hitting 13 million writes/sec with a lock-free skip list](https://medium.com/@ak0182274/hitting-13-million-writes-sec-engineering-a-lock-free-skiplist-in-c-26-4ec47bcb6c93)
-- [Why my lock-free arena was slower than `new`](https://medium.com/@ak0182274/why-my-lock-free-arena-was-slower-than-new-and-how-tlab-fixed-it-5b86fed4c766)
-- [Building memory safety before the skip list](https://medium.com/@ak0182274/before-the-skiplist-building-the-memory-safety-foundation-for-a-c-26-storage-engine-e187caa4a04a)
-
-I also solve algorithm problems: [Codeforces](https://codeforces.com/profile/Ankit_Kr04) Expert (1663), [LeetCode](https://leetcode.com/u/ankitkr_04) 1719, and global rank 15 of 669,000+ in TCS CodeVita Season 13.
+<picture><source media="(max-width: 767px)" srcset="assets/head-projects-phone.svg"><img src="assets/head-projects.svg" width="100%" align="top" alt="Projects"></picture>
+<a href="https://github.com/ankitkr-04/tomato"><picture><source media="(max-width: 767px)" srcset="assets/tomato-phone.svg"><img src="assets/tomato.svg" width="100%" align="top" alt="Tomato Live: Food delivery dispatch, live tracking and AI support answers. No double assignments in 300 orders over 2 minutes, 0.11 s median time to the first rider offer, 1,000 rider pings per second with 95% answered in under 3 ms. Java 27, Spring Boot 4, PostgreSQL 19, Docker."></picture></a>
+<a href="https://tomato.ankitkr.dev"><picture><source media="(max-width: 767px)" srcset="assets/tomato-left-phone.svg"><img src="assets/tomato-left.svg" width="50%" align="top" alt="Tomato Live: Try it live"></picture></a><a href="https://github.com/ankitkr-04/tomato#how-ai-was-used"><picture><source media="(max-width: 767px)" srcset="assets/tomato-right-phone.svg"><img src="assets/tomato-right.svg" width="50%" align="top" alt="Tomato Live: How I directed a coding agent"></picture></a>
+<a href="https://github.com/ankitkr-04/ticket-ledger"><picture><source media="(max-width: 767px)" srcset="assets/ticketledger-phone.svg"><img src="assets/ticketledger.svg" width="50%" align="top" alt="TicketLedger: Cinema booking and payments. 1 seat, 1 sale, even when the payment arrives late. Java 25, Spring Boot 4, Stripe."></picture></a><a href="https://github.com/ankitkr-04/candidate-ranker-v2"><picture><source media="(max-width: 767px)" srcset="assets/ranker-phone.svg"><img src="assets/ranker.svg" width="50%" align="top" alt="candidate-ranker: Ranks 100,000 people for one job. &lt; 0.2 s, on a CPU, after an LLM pass. Python, Polars, vLLM."></picture></a>
+<a href="https://github.com/ankitkr-04/axiom"><picture><source media="(max-width: 767px)" srcset="assets/axiom-phone.svg"><img src="assets/axiom.svg" width="50%" align="top" alt="Axiom: Redis-compatible server. 81K GET/s, on one event loop with 50 clients. Java 24, NIO, RESP."></picture></a><a href="https://github.com/ankitkr-04/strata-db"><picture><source media="(max-width: 767px)" srcset="assets/stratadb-phone.svg"><img src="assets/stratadb.svg" width="50%" align="top" alt="StrataDB: Storage engine in progress. 13.2M writes/s, in the lock-free table, 4 threads. C++26, CMake, ThreadSanitizer."></picture></a>
+<a href="https://ankitkr.dev"><picture><source media="(max-width: 767px)" srcset="assets/site-phone.svg"><img src="assets/site.svg" width="100%" align="top" alt="ankitkr.dev: My own site, from the 3D scene down to the database. Next.js 16, React 19, TypeScript, Three.js, PostgreSQL."></picture></a>
+<picture><source media="(max-width: 767px)" srcset="assets/stack-phone.svg"><img src="assets/stack.svg" width="100%" align="top" alt="Frontend: TypeScript, React, Next.js, Tailwind CSS, Three.js. Backend: Java, Spring Boot, REST, WebSocket, SSE, JWT. AI: Python, Gemini API, RAG, vLLM, output validation. Data: PostgreSQL, SQL, Redis, Flyway, Polars. Tooling: Docker, Linux, AWS, Azure, Testcontainers, k6."></picture>
+<picture><source media="(max-width: 767px)" srcset="assets/head-writing-phone.svg"><img src="assets/head-writing.svg" width="100%" align="top" alt="Writing"></picture>
+<a href="https://medium.com/@ak0182274/hitting-13-million-writes-sec-engineering-a-lock-free-skiplist-in-c-26-4ec47bcb6c93"><picture><source media="(max-width: 767px)" srcset="assets/post-1-phone.svg"><img src="assets/post-1.svg" width="100%" align="top" alt="Hitting 13 million writes a second with a lock-free skip list"></picture></a>
+<a href="https://medium.com/@ak0182274/why-my-lock-free-arena-was-slower-than-new-and-how-tlab-fixed-it-5b86fed4c766"><picture><source media="(max-width: 767px)" srcset="assets/post-2-phone.svg"><img src="assets/post-2.svg" width="100%" align="top" alt="Why my lock-free arena was slower than new, and what fixed it"></picture></a>
+<a href="https://medium.com/@ak0182274/before-the-skiplist-building-the-memory-safety-foundation-for-a-c-26-storage-engine-e187caa4a04a"><picture><source media="(max-width: 767px)" srcset="assets/post-3-phone.svg"><img src="assets/post-3.svg" width="100%" align="top" alt="Building memory safety before the skip list"></picture></a>
+<picture><source media="(max-width: 767px)" srcset="assets/contests-phone.svg"><img src="assets/contests.svg" width="100%" align="top" alt="I solve algorithm problems too. Global rank 15 of 669,000+ in TCS CodeVita Season 13."></picture>
+<a href="https://codeforces.com/profile/Ankit_Kr04"><picture><source media="(max-width: 767px)" srcset="assets/rating-1-phone.svg"><img src="assets/rating-1.svg" width="50%" align="top" alt="Codeforces 1663, Expert"></picture></a><a href="https://leetcode.com/u/ankitkr_04"><picture><source media="(max-width: 767px)" srcset="assets/rating-2-phone.svg"><img src="assets/rating-2.svg" width="50%" align="top" alt="LeetCode 1719, contest rating"></picture></a>
+</div>
