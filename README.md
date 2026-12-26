@@ -22,12 +22,12 @@ I learn by building the thing, measuring it, and writing down where I was wrong.
 <!-- commits:start -->
 | Date | Repository | Commit |
 |:--|:--|:--|
+| 26&nbsp;Dec | [strata-db](https://github.com/ankitkr-04/strata-db) | [docs: rewrite README with design, measurements and roadmap](https://github.com/ankitkr-04/strata-db/commit/dab389d66c7254db73d2a9f6fa4bf1aae40c490c) |
+| 26&nbsp;Dec | [ticket-ledger](https://github.com/ankitkr-04/ticket-ledger) | [docs: add README with failure cases, booking flow and API](https://github.com/ankitkr-04/ticket-ledger/commit/bd8befa11df949d5b06f79dcac1f9f9173714375) |
+| 26&nbsp;Dec | [axiom](https://github.com/ankitkr-04/axiom) | [docs: rewrite README with architecture, benchmarks and limits](https://github.com/ankitkr-04/axiom/commit/2a65e274cb0f59b55328da572e7dc469779c446b) |
 | 25&nbsp;Dec | [tomato](https://github.com/ankitkr-04/tomato) | [docs: record why the AI check gets no more patterns](https://github.com/ankitkr-04/tomato/commit/1bc3ea365e23e2e529e079733f2ea00bc69e3da9) |
 | 25&nbsp;Dec | [tomato](https://github.com/ankitkr-04/tomato) | [docs: add what research advised and where we disagreed](https://github.com/ankitkr-04/tomato/commit/aaea7cac2bf89886dfeb74cd122e66af8bf4ca31) |
-| 20&nbsp;Dec | [ticket-ledger](https://github.com/ankitkr-04/ticket-ledger) | [fix(reconciliation): open REQUIRES\_NEW programmatically so scheduled runs a…](https://github.com/ankitkr-04/ticket-ledger/commit/b6e04e53cc2ed0f8fdef9d98c0d1ef177ce5f9ea) |
-| 20&nbsp;Dec | [ticket-ledger](https://github.com/ankitkr-04/ticket-ledger) | [refactor(config): remove HibernateConfig class as hibernate now ships with…](https://github.com/ankitkr-04/ticket-ledger/commit/c7c0ced8b90ffa3cdaf2a8ad5111df59198fdd41) |
-| 15&nbsp;Jul | [museobot](https://github.com/ankitkr-04/museobot) | [docs: replace default Next.js README with project details](https://github.com/ankitkr-04/museobot/commit/f65953f94cfef76db9480d530904ab5d16e4ed30) |
-| 15&nbsp;Jul | [arogya_ai](https://github.com/ankitkr-04/arogya_ai) | [docs: create README with project details](https://github.com/ankitkr-04/arogya_ai/commit/d1b8e2443b25dc3e1835161cd4972306fd15a496) |
+| 20&nbsp;Dec | [ticket-ledger](https://github.com/ankitkr-04/ticket-ledger) | [fix(reconciliation): open REQUIRES\_NEW programmatically so scheduled …](https://github.com/ankitkr-04/ticket-ledger/commit/b6e04e53cc2ed0f8fdef9d98c0d1ef177ce5f9ea) |
 <!-- commits:end -->
 
 ## Projects
